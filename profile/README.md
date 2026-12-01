@@ -59,7 +59,7 @@ What we believe:
 | [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, with the models you run yourself. | Pre-release |
 | [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | In development |
 | [**triton-ext (NeuroBrix build)**](https://github.com/NeuroBrix/triton-ext) | NeuroBrix's own build of Triton for Apple GPUs (Metal), tested, fixed and packaged by NeuroBrix from the upstream backend proposal ([triton-ext#126](https://github.com/triton-lang/triton-ext/pull/126)). Ships the `nbx-triton-apple` wheels, so Triton runs on Apple Silicon today. | macOS arm64 wheels |
-| [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers (`nbx_container_version: "0.2"`), each under its own licence, accepted once at import. | 53 certified models |
+| [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers (`nbx_container_version: "0.2"`), each under its own licence, accepted once at import. | 54 certified models |
 
 ## NBX Code
 
@@ -83,14 +83,14 @@ Want the PyTorch engine as well? `pip install "neurobrix[pytorch]"`.
 
 ## What runs today
 
-**53 certified models in seven families, one engine, one command line:**
+**54 certified models in seven families, one engine, one command line:**
 
 - **Language and code:** Qwen3.8-27B, Devstral-Small-2-24B, GLM-4.7-Flash, Qwen3-30B-A3B, Qwen3-Coder-30B-A3B, Qwen2.5-Coder-7B, DeepSeek-Coder-V2-Lite, DeepSeek-MoE-16B, Granite 3.1, TinyLlama
 - **Vision-language and omni:** Qwen3-Omni, Qwen3-VL, MiniCPM-o 4.5, Ming-Lite-Omni, GLM-4.1V, Janus-Pro: models that read, see, hear, speak and draw
 - **Speech recognition and audio understanding:** Whisper Large, Whisper v3 Turbo, Parakeet, Canary-Qwen, Granite Speech, Voxtral
 - **Speech synthesis:** Kokoro, VibeVoice, Orpheus, OpenAudio S1, Chatterbox
 - **Image generation:** Z-Image-Turbo, Sana (1K and 4K), PixArt-Σ, PixArt-α, Flex.1
-- **Video generation:** Wan 2.1 (text, image and VACE), CogVideoX, Allegro, Open-Sora 2, SANA-Video, Mochi
+- **Video generation:** Wan 2.1 (text, image and VACE) and Wan 2.2 (image to video), CogVideoX, Allegro, Open-Sora 2, SANA-Video, Mochi
 - **Upscaling:** Real-ESRGAN, HAT, SwinIR, Swin2SR
 
 Every model is validated through the real entry point, on both engines, with its output looked at; a release re-runs what it changes.
