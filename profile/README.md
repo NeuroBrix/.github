@@ -15,6 +15,7 @@
   <a href="https://github.com/NeuroBrix/neurobrix">Engine</a> ·
   <a href="https://github.com/NeuroBrix/nbxtensor">nbxtensor</a> ·
   <a href="https://github.com/NeuroBrix/nbxgrammar">nbxgrammar</a> ·
+  <a href="https://github.com/NeuroBrix/nbx-code">NBX Code</a> ·
   <a href="https://github.com/NeuroBrix/neurobrix-studio">Studio</a> ·
   <a href="https://github.com/NeuroBrix/triton-ext">Triton for Apple GPUs</a>
 </p>
@@ -55,10 +56,14 @@ What we believe:
 | [**NeuroBrix Engine**](https://github.com/NeuroBrix/neurobrix) | The inference engine and its CLI. It reads `.nbx` containers and runs them with two engines: a **Triton engine** built on nbxtensor, without PyTorch, and an optional PyTorch engine. Prism plans memory and placement across your GPUs; tiling splits what does not fit. | **Stable, 0.7.3** · `pip install neurobrix` |
 | [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | The torch-free tensor library behind the Triton engine: tensors, Triton kernels, planned memory and certified tuning. Validated on NVIDIA and Apple GPUs; an experimental Intel backend, not yet validated on hardware by our lab; AMD GPUs are a target. Reactivates the tensor cores of the V100. | **0.1.12** · `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | NeuroBrix's grammar engine for constrained decoding, in Rust (std only): it compiles a JSON Schema, or a model's own tool-call format, into the token mask applied at every step, so a model can only write what the schema allows. Installed with `pip install neurobrix` where its wheels exist (Linux and macOS on x86_64 and ARM64, Windows on x86_64); the engine's OpenAI API uses it for `response_format: json_schema` and forced tool calls. | **0.1.1** · `pip install nbxgrammar` |
-| **NBX Code** (alias Nibux, command `nibux`) | A local coding agent in Rust, independent of the model: it runs against `neurobrix serve`, on your machine, with its tools confined to a sandbox. | In development |
+| [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, with the models you run yourself. | Pre-release |
 | [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | In development |
 | [**triton-ext (NeuroBrix build)**](https://github.com/NeuroBrix/triton-ext) | NeuroBrix's own build of Triton for Apple GPUs (Metal), tested, fixed and packaged by NeuroBrix from the upstream backend proposal ([triton-ext#126](https://github.com/triton-lang/triton-ext/pull/126)). Ships the `nbx-triton-apple` wheels, so Triton runs on Apple Silicon today. | macOS arm64 wheels |
 | [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers (`nbx_container_version: "0.2"`), each under its own licence, accepted once at import. | 53 certified models |
+
+## NBX Code
+
+The NeuroBrix coding agent. You give it a task in your project, from your terminal, with the command `nibux`, and it works with the models you serve on your own machine. It is in pre-release: follow it at [github.com/NeuroBrix/nbx-code](https://github.com/NeuroBrix/nbx-code).
 
 ## Get started
 
@@ -85,7 +90,7 @@ Want the PyTorch engine as well? `pip install "neurobrix[pytorch]"`.
 - **Speech recognition and audio understanding:** Whisper Large, Whisper v3 Turbo, Parakeet, Canary-Qwen, Granite Speech, Voxtral
 - **Speech synthesis:** Kokoro, VibeVoice, Orpheus, OpenAudio S1, Chatterbox
 - **Image generation:** Z-Image-Turbo, Sana (1K and 4K), PixArt-Σ, PixArt-α, Flex.1
-- **Video generation:** Wan 2.1 and 2.2 (text, image and VACE), CogVideoX, Allegro, Open-Sora 2, SANA-Video, Mochi
+- **Video generation:** Wan 2.1 (text, image and VACE), CogVideoX, Allegro, Open-Sora 2, SANA-Video, Mochi
 - **Upscaling:** Real-ESRGAN, HAT, SwinIR, Swin2SR
 
 Every model is validated through the real entry point, on both engines, with its output looked at; a release re-runs what it changes.
@@ -100,18 +105,18 @@ NeuroBrix started as an inference engine. It will not stop there: the goal is a 
 
 1. **Adding a model becomes a declaration.** The tools that build containers are being reorganised so that a new model is described by an entry (its identity and the envelope it was made for) rather than by new code.
 2. **New models.** Coding models first, then more vision-language, speech-synthesis and image-generation models.
-3. **NBX Code** (Nibux), the local coding agent, in Rust.
+3. **NBX Code**, the NeuroBrix coding agent (pre-release today).
 4. **The experimental Intel backend, carried further.** It is in nbxtensor today, written without Intel hardware in our lab and labelled as such.
 5. **nbxtensor 2.0 in Rust**, then the engine itself.
 6. **Training and fine-tuning.**
 
 The full text is the [roadmap](https://github.com/NeuroBrix/neurobrix/blob/main/docs/roadmap.md). The themes behind it:
 
-- **Faster than the frameworks.** On NVIDIA V100s our Triton engine is already faster than the PyTorch engine on 27 of the 49 models (the 0.6.x release gate). Next come kernel fusion, graph-level simplification (operations that cancel out are never computed) and per-model tuning until it leads everywhere.
+- **Faster, step by step.** Kernel fusion, graph-level simplification (operations that cancel out are never computed) and per-model tuning. We publish a speed figure only against a vendor reference run on the same machine.
 - **Every processor.** AMD and Intel GPUs through Triton (an Intel backend is in the engine, experimental: not yet validated on hardware by our lab and open to your reports), many-core CPUs used to their last core, ARM64 laptops and phones, and accelerators beyond GPUs. Multi-GPU across NVLink, PCIe and network links, chosen from the hardware profile.
 - **Community-certified hardware.** The goal: every GPU class is certified once by its owners, shared through a pull request, and served to everyone who has that card.
 - **Training.** nbxtensor will grow from inference into training and fine-tuning: the same library, the same certified kernels. A model has an envelope it was trained for; taking it beyond that envelope calls for a fine-tune, and NeuroBrix will do it itself.
-- **Agents.** NBX Code (Nibux, command `nibux`), a local coding agent in Rust, independent of the model, then multimodal assistants that see, hear and speak, all running on your machine.
+- **Agents.** NBX Code (command `nibux`), the NeuroBrix coding agent in Rust, independent of the model, then multimodal assistants that see, hear and speak, all running on your machine.
 - **Integration.** A JSON interface for every command, a terminal UI, and NeuroBrix as an engine inside other tools.
 - **Studio for everyone.** One installer that brings the engine, the models and a real interface to people who will never open a terminal.
 - **Rust, step by step.** The grammar engine first (nbxgrammar, shipped with 0.6.5), then the agent (NBX Code), then nbxtensor 2.0: the tensor library rewritten in Rust for speed and safety; later, the engine itself.
