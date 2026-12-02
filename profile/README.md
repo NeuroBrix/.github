@@ -25,7 +25,6 @@
   <a href="https://pypi.org/project/nbxtensor/"><img src="https://img.shields.io/pypi/v/nbxtensor?color=0ea5e9&label=nbxtensor" alt="nbxtensor on PyPI"/></a>
   <a href="https://pypi.org/project/nbxgrammar/"><img src="https://img.shields.io/pypi/v/nbxgrammar?color=f59e0b&label=nbxgrammar" alt="nbxgrammar on PyPI"/></a>
   <a href="https://pypi.org/project/nbx-code/"><img src="https://img.shields.io/pypi/v/nbx-code?color=ec4899&label=nbx-code" alt="nbx-code on PyPI"/></a>
-  <a href="https://github.com/NeuroBrix/neurobrix-studio/releases/latest"><img src="https://img.shields.io/github/v/release/NeuroBrix/neurobrix-studio?color=14b8a6&label=Studio" alt="NeuroBrix Studio release"/></a>
   <a href="https://github.com/NeuroBrix/neurobrix/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-22c55e" alt="Apache 2.0"/></a>
   <a href="https://github.com/NeuroBrix/neurobrix/stargazers"><img src="https://img.shields.io/github/stars/NeuroBrix/neurobrix?style=social" alt="Stars"/></a>
 </p>
@@ -55,11 +54,11 @@ What we believe:
 
 | Project | What it is | Status |
 |---|---|---|
-| [**NeuroBrix Engine**](https://github.com/NeuroBrix/neurobrix) | The inference engine and its CLI. It reads `.nbx` containers and runs them with two engines: a **Triton engine** built on nbxtensor, without PyTorch, and an optional PyTorch engine. Prism plans memory and placement across your GPUs; tiling splits what does not fit. | **Stable, 0.7.7** · `pip install neurobrix` |
-| [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | The torch-free tensor library behind the Triton engine: tensors, Triton kernels, planned memory and certified tuning. Validated on NVIDIA and Apple GPUs; an experimental Intel backend, not yet validated on hardware by our lab; AMD GPUs are a target. Reactivates the tensor cores of the V100. | **0.1.14** · `pip install nbxtensor` |
+| [**NeuroBrix Engine**](https://github.com/NeuroBrix/neurobrix) | The inference engine and its CLI. It reads `.nbx` containers and runs them with two engines: a **Triton engine** built on nbxtensor, without PyTorch, and an optional PyTorch engine. Prism plans memory and placement across your GPUs; tiling splits what does not fit. | **Stable, 0.7.8** · `pip install neurobrix` |
+| [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | The torch-free tensor library behind the Triton engine: tensors, Triton kernels, planned memory and certified tuning. Validated on NVIDIA and Apple GPUs; an experimental Intel backend, not yet validated on hardware by our lab; AMD GPUs are a target. Reactivates the tensor cores of the V100. | **0.1.15** · `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | NeuroBrix's grammar engine for constrained decoding, in Rust (std only): it compiles a JSON Schema, or a model's own tool-call format, into the token mask applied at every step, so a model can only write what the schema allows. Installed with `pip install neurobrix` where its wheels exist (Linux and macOS on x86_64 and ARM64, Windows on x86_64); the engine's OpenAI API uses it for `response_format: json_schema` and forced tool calls. | **0.1.1** · `pip install nbxgrammar` |
 | [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, with the models you run yourself: one Rust binary, every command inside a sandbox the operating system enforces, any OpenAI-compatible server. | **0.1.0** · `pip install nbx-code` |
-| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | **Stable, {{STUDIO_VERSION}}** · {{STUDIO_INSTALL_SHORT}} |
+| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | In development |
 | [**triton-ext (NeuroBrix build)**](https://github.com/NeuroBrix/triton-ext) | NeuroBrix's own build of Triton for Apple GPUs (Metal), tested, fixed and packaged by NeuroBrix from the upstream backend proposal ([triton-ext#126](https://github.com/triton-lang/triton-ext/pull/126)). Ships the `nbx-triton-apple` wheels, so Triton runs on Apple Silicon today. | macOS arm64 wheels |
 | [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers (`nbx_container_version: "0.2"`), each under its own licence, accepted once at import. | 53 certified models |
 
@@ -83,7 +82,7 @@ NBX Code asks before it writes a file or runs a command. It also works with llam
 
 The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS: pick a model, make an image, ask a question, on your own GPU. Studio is a client of the engine: it drives `neurobrix` and its serving daemon, never a second way to run models.
 
-{{STUDIO_INSTALL_BLOCK}}
+Studio is in development; its first release will be announced here.
 
 More at [github.com/NeuroBrix/neurobrix-studio](https://github.com/NeuroBrix/neurobrix-studio).
 
