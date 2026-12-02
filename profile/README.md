@@ -90,8 +90,6 @@ pip install --upgrade "neurobrix[pytorch]>=0.7.4,<0.8"
 neurobrix setup --branch pytorch    # on Windows: neurobrix setup
 ```
 
-On macOS the local engine needs Apple Silicon; on an Intel Mac, Studio's interface runs.
-
 More at [github.com/NeuroBrix/neurobrix-studio](https://github.com/NeuroBrix/neurobrix-studio).
 
 ## Get started
