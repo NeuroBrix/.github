@@ -24,6 +24,8 @@
   <a href="https://pypi.org/project/neurobrix/"><img src="https://img.shields.io/pypi/v/neurobrix?color=6366f1&label=neurobrix" alt="neurobrix on PyPI"/></a>
   <a href="https://pypi.org/project/nbxtensor/"><img src="https://img.shields.io/pypi/v/nbxtensor?color=0ea5e9&label=nbxtensor" alt="nbxtensor on PyPI"/></a>
   <a href="https://pypi.org/project/nbxgrammar/"><img src="https://img.shields.io/pypi/v/nbxgrammar?color=f59e0b&label=nbxgrammar" alt="nbxgrammar on PyPI"/></a>
+  <a href="https://pypi.org/project/nbx-code/"><img src="https://img.shields.io/pypi/v/nbx-code?color=ec4899&label=nbx-code" alt="nbx-code on PyPI"/></a>
+  <a href="https://github.com/NeuroBrix/neurobrix-studio/releases/latest"><img src="https://img.shields.io/github/v/release/NeuroBrix/neurobrix-studio?color=14b8a6&label=Studio" alt="NeuroBrix Studio release"/></a>
   <a href="https://github.com/NeuroBrix/neurobrix/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-22c55e" alt="Apache 2.0"/></a>
   <a href="https://github.com/NeuroBrix/neurobrix/stargazers"><img src="https://img.shields.io/github/stars/NeuroBrix/neurobrix?style=social" alt="Stars"/></a>
 </p>
@@ -56,14 +58,34 @@ What we believe:
 | [**NeuroBrix Engine**](https://github.com/NeuroBrix/neurobrix) | The inference engine and its CLI. It reads `.nbx` containers and runs them with two engines: a **Triton engine** built on nbxtensor, without PyTorch, and an optional PyTorch engine. Prism plans memory and placement across your GPUs; tiling splits what does not fit. | **Stable, 0.7.6** · `pip install neurobrix` |
 | [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | The torch-free tensor library behind the Triton engine: tensors, Triton kernels, planned memory and certified tuning. Validated on NVIDIA and Apple GPUs; an experimental Intel backend, not yet validated on hardware by our lab; AMD GPUs are a target. Reactivates the tensor cores of the V100. | **0.1.14** · `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | NeuroBrix's grammar engine for constrained decoding, in Rust (std only): it compiles a JSON Schema, or a model's own tool-call format, into the token mask applied at every step, so a model can only write what the schema allows. Installed with `pip install neurobrix` where its wheels exist (Linux and macOS on x86_64 and ARM64, Windows on x86_64); the engine's OpenAI API uses it for `response_format: json_schema` and forced tool calls. | **0.1.1** · `pip install nbxgrammar` |
-| [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, with the models you run yourself. | Pre-release |
-| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | In development |
+| [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, with the models you run yourself: one Rust binary, every command inside a sandbox the operating system enforces, any OpenAI-compatible server. | **0.1.0** · `pip install nbx-code` |
+| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS. A client of the engine, never a second way to run models. | **Stable, {{STUDIO_VERSION}}** · {{STUDIO_INSTALL_SHORT}} |
 | [**triton-ext (NeuroBrix build)**](https://github.com/NeuroBrix/triton-ext) | NeuroBrix's own build of Triton for Apple GPUs (Metal), tested, fixed and packaged by NeuroBrix from the upstream backend proposal ([triton-ext#126](https://github.com/triton-lang/triton-ext/pull/126)). Ships the `nbx-triton-apple` wheels, so Triton runs on Apple Silicon today. | macOS arm64 wheels |
 | [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers (`nbx_container_version: "0.2"`), each under its own licence, accepted once at import. | 53 certified models |
 
 ## NBX Code
 
-The NeuroBrix coding agent. You give it a task in your project, from your terminal, with the command `nibux`, and it works with the models you serve on your own machine. It is in pre-release: follow it at [github.com/NeuroBrix/nbx-code](https://github.com/NeuroBrix/nbx-code).
+The NeuroBrix coding agent. You give it a task in your project, from your terminal, with the command `nibux`, and it works with the models you serve on your own machine. It is one Rust binary (no Node, no Python code), it runs every command inside a sandbox the operating system enforces, and it talks to any OpenAI-compatible server, first of all `neurobrix serve`. Linux, macOS and Windows.
+
+```bash
+pip install nbx-code                          # puts nibux on your PATH; brings neurobrix>=0.7.6
+nibux engine setup                            # NeuroBrix's own setup for your GPU driver
+neurobrix import Qwen/Qwen2.5-Coder-7B-Instruct --accept-license
+neurobrix serve --model Qwen/Qwen2.5-Coder-7B-Instruct --http --http-port 8765
+
+cd your-project
+nibux chat --base-url http://127.0.0.1:8765/v1 --model Qwen/Qwen2.5-Coder-7B-Instruct
+```
+
+NBX Code asks before it writes a file or runs a command. It also works with llama.cpp, Ollama or any OpenAI-compatible server. More at [github.com/NeuroBrix/nbx-code](https://github.com/NeuroBrix/nbx-code).
+
+## NeuroBrix Studio
+
+The desktop application for everyone who does not live in a terminal, on Linux, Windows and macOS: pick a model, make an image, ask a question, on your own GPU. Studio is a client of the engine: it drives `neurobrix` and its serving daemon, never a second way to run models.
+
+{{STUDIO_INSTALL_BLOCK}}
+
+More at [github.com/NeuroBrix/neurobrix-studio](https://github.com/NeuroBrix/neurobrix-studio).
 
 ## Get started
 
@@ -105,7 +127,7 @@ NeuroBrix started as an inference engine. It will not stop there: the goal is a 
 
 1. **Adding a model becomes a declaration.** The tools that build containers are being reorganised so that a new model is described by an entry (its identity and the envelope it was made for) rather than by new code.
 2. **New models.** Coding models first, then more vision-language, speech-synthesis and image-generation models.
-3. **NBX Code**, the NeuroBrix coding agent (pre-release today).
+3. **NBX Code** grows: 0.1.0 is out, and more agent work follows.
 4. **The experimental Intel backend, carried further.** It is in nbxtensor today, written without Intel hardware in our lab and labelled as such.
 5. **nbxtensor 2.0 in Rust**, then the engine itself.
 6. **Training and fine-tuning.**
