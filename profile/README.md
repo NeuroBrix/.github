@@ -79,7 +79,7 @@ On a Mac with Apple Silicon, add the Metal build of Triton once:
 python -m nbxtensor install-metal
 ```
 
-Want the PyTorch engine as well? `pip install "neurobrix[pytorch]"`.
+Want the PyTorch engine as well? Run `pip install neurobrix` then `neurobrix setup --branch pytorch`.
 
 ## What runs today
 
