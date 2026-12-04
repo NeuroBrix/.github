@@ -101,12 +101,6 @@ neurobrix import <model>                      # from the hub at neurobrix.org/mo
 neurobrix run --model <model> --prompt "..."
 ```
 
-On a Mac, add the Metal build of Triton once:
-
-```bash
-python -m nbxtensor install-metal
-```
-
 Want the PyTorch engine as well? Run `pip install neurobrix` then `neurobrix setup --branch pytorch`.
 
 ## What runs today
