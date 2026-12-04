@@ -44,7 +44,7 @@ What we believe:
 - **AI is not an API, and not only a language model.** It is a neural network: text, image, audio, video, measurement, prediction. One engine runs them all.
 - **A function, not a giant.** The real world needs one model that does one job, on the hardware already there. Small machines and large ones use the same engine, the same library and the same tools.
 - **AI belongs on your own hardware.** Local, private, under your control: a workstation, a laptop, a server in a closet.
-- **Simple to use.** `pip install neurobrix`, import a model, run it. One command line for every modality.
+- **Simple to use.** `pip install neurobrix`, then `neurobrix setup`, import a model, run it. One command line for every modality.
 - **Light.** The engine does not drag a multi-gigabyte framework behind it. Our own tensor library replaces it.
 - **Open standards.** One container format and one execution model for every model family, documented and open.
 - **Hardware-neutral.** Linux, Windows and macOS. NVIDIA, AMD, Intel and Apple GPUs, by design: your GPU is described by a profile of facts, not by special cases in the code. Found a bug on your machine? Report it and we fix it.
@@ -68,7 +68,7 @@ What we believe:
 The NeuroBrix coding agent. You give it a task in your project, from your terminal, with the command `nibux`, and it works with the models you serve on your own machine. It is one Rust binary (no Node, no Python code), it runs every command inside a sandbox the operating system enforces, and it talks to any OpenAI-compatible server, first of all `neurobrix serve`. Linux, macOS and Windows.
 
 ```bash
-pip install nbx-code                          # puts nibux on your PATH; brings neurobrix>=0.7.6
+pip install nbx-code                          # puts nibux on your PATH; brings neurobrix>=0.7.10
 nibux engine setup                            # NeuroBrix's own setup for your GPU driver
 neurobrix import Qwen/Qwen2.5-Coder-7B-Instruct --accept-license
 neurobrix serve --model Qwen/Qwen2.5-Coder-7B-Instruct --http --http-port 8765
@@ -96,6 +96,7 @@ More at [github.com/NeuroBrix/neurobrix-studio](https://github.com/NeuroBrix/neu
 
 ```bash
 pip install neurobrix                         # the light install: Triton engine, no PyTorch
+neurobrix setup                               # picks the build for your GPU
 neurobrix import <model>                      # from the hub at neurobrix.org/models
 neurobrix run --model <model> --prompt "..."
 ```
