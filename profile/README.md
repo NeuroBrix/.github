@@ -106,7 +106,7 @@ On a Mac, add the Metal build of Triton once:
 python -m nbxtensor install-metal
 ```
 
-Want the PyTorch engine as well? `pip install "neurobrix[pytorch]"`.
+Want the PyTorch engine as well? Run `pip install neurobrix` then `neurobrix setup --branch pytorch`.
 
 ## What runs today
 
@@ -158,6 +158,10 @@ Everything here is Apache 2.0 and open to contributions.
 - **Code:** read the [contributing guide](https://github.com/NeuroBrix/neurobrix/blob/main/CONTRIBUTING.md).
 
 Built on open source and giving back to it: [Triton](https://github.com/triton-lang/triton), [triton-ext](https://github.com/triton-lang/triton-ext), and the authors of every model on the hub. We send our fixes upstream.
+
+## Citation
+
+If you use NeuroBrix in research or software, please cite the corresponding repository using GitHub's **"Cite this repository"** button or its `CITATION.cff` file: [`neurobrix`](https://github.com/NeuroBrix/neurobrix/blob/main/CITATION.cff), [`nbxtensor`](https://github.com/NeuroBrix/nbxtensor/blob/main/CITATION.cff), [`nbxgrammar`](https://github.com/NeuroBrix/nbxgrammar/blob/main/CITATION.cff).
 
 ---
 
