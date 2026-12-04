@@ -5,7 +5,7 @@
 <h1 align="center">NeuroBrix</h1>
 
 <p align="center">
-  <strong>Universal AI Runtime — Run &amp; Train Any Model on Any Hardware</strong>
+  <strong>The Swiss Army knife of AI inference: run open models on the GPU you already own</strong>
 </p>
 
 <p align="center">
