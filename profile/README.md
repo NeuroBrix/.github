@@ -21,8 +21,7 @@
   <a href="https://github.com/NeuroBrix/neurobrix-studio">Studio</a> ·
   <a href="https://github.com/NeuroBrix/nbx-code">NBX Code</a> ·
   <a href="https://github.com/NeuroBrix/nbxtensor">nbxtensor</a> ·
-  <a href="https://github.com/NeuroBrix/nbxgrammar">nbxgrammar</a> ·
-  <a href="https://github.com/NeuroBrix/triton-ext">Triton for Apple GPUs</a>
+  <a href="https://github.com/NeuroBrix/nbxgrammar">nbxgrammar</a>
 </p>
 
 <p align="center">
@@ -48,7 +47,6 @@ NeuroBrix is a family of products that share one container format, one tensor li
 | [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent in your terminal, working with the models you run yourself. | `pip install nbx-code` |
 | [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | The torch-free tensor library behind the engine: tensors, Triton kernels, planned memory and certified tuning. | `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | The grammar engine, in Rust: constrained decoding from a JSON Schema or a model's own tool-call format. | `pip install nbxgrammar` |
-| [**triton-ext (NeuroBrix build)**](https://github.com/NeuroBrix/triton-ext) | NeuroBrix's build of Triton for Apple GPUs (Metal), published as the `nbx-triton-apple` wheels. | macOS arm64 wheels |
 | [**Model Hub**](https://neurobrix.org/models) | The catalogue of ready-to-run `.nbx` containers, each under its own licence, accepted once at import. | `neurobrix import <model>` |
 
 Training and fine-tuning are next: the same library, the same kernels, the same container format.
