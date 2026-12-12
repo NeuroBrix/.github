@@ -5,7 +5,7 @@
 <h1 align="center">NeuroBrix</h1>
 
 <p align="center">
-  <strong>The NeuroBrix AI ecosystem — giving every GPU a life.</strong><br/>
+  <strong>The NeuroBrix AI ecosystem: giving every GPU a life.</strong><br/>
   One engine. One container format. Every modality. Your hardware: Linux, Windows and macOS.
 </p>
 
@@ -57,7 +57,7 @@ What we believe:
 | [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | Torch-free tensor library with a standalone public API, `_nbxtensor_native` Rust micro-core, planned virtual memory (`SegmentPool`, `SlabAllocator`, `PagedKVCache`, `FrozenPlan`), and zero-sweep certified tuning across NVIDIA, AMD, Intel, and Apple GPUs. | **0.2** · `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | Rust grammar engine for constrained decoding (`json_schema` and forced tool calls), shipping native wheels across Linux, macOS, and Windows (x86_64 and ARM64). | **0.1** · `pip install nbxgrammar` |
 | [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, working with the models you run locally. | **0.1** · `pip install nbx-code` |
-| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | Official desktop application for Linux, Windows, and macOS — a client of the engine and NBX Code, never a second inference stack. | **0.1** |
+| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | Official desktop application for Linux, Windows, and macOS: a client of the engine and NBX Code, never a second inference stack. | **0.1** |
 | [**Model Hub**](https://neurobrix.org/models) | Catalogue of `.nbx` v0.2 unified containers across 54 certified models in 7 families, each under its own licence accepted at import. | 54 certified models |
 
 ## NBX Code
