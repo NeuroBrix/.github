@@ -131,6 +131,11 @@ Everything here is Apache 2.0 and open to contributions.
 
 Built on open source and giving back to it: [Triton](https://github.com/triton-lang/triton), [triton-ext](https://github.com/triton-lang/triton-ext), and the authors of every model on the hub. We send our fixes upstream.
 
+## Support NeuroBrix
+
+NeuroBrix is open source and built in the open. If it saves you time or runs your models on the hardware you already own, you can help it grow through [GitHub Sponsors](https://github.com/sponsors/NeuroBrix) or at [neurobrix.org/sponsoring](https://neurobrix.org/sponsoring).
+Questions about supporting the project: contact@neurobrix.org
+
 ## Citation
 
 If you use NeuroBrix in research or software, please cite the corresponding repository using GitHub's **"Cite this repository"** button or its `CITATION.cff` file: [`neurobrix`](https://github.com/NeuroBrix/neurobrix/blob/main/CITATION.cff), [`nbxtensor`](https://github.com/NeuroBrix/nbxtensor/blob/main/CITATION.cff), [`nbxgrammar`](https://github.com/NeuroBrix/nbxgrammar/blob/main/CITATION.cff).
