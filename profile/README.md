@@ -138,5 +138,5 @@ If you use NeuroBrix in research or software, please cite the corresponding repo
 ---
 
 <p align="center">
-  <sub>© 2025–2026 Hocine Benkelaya. NeuroBrix AI ecosystem released under the Apache License 2.0.<br>Developed by <a href="https://www.linkedin.com/in/hocine-benkelaya/">Hocine Benkelaya</a> · Supported and funded by <a href="https://neuralnetworkholding.com">Neural Network Holding Ltd</a> · Commercial distribution by <a href="https://wizworks.io">WizWorks OÜ</a></sub>
+  <sub>© 2025–2026 Hocine Benkelaya. NeuroBrix AI ecosystem released under the Apache License 2.0.<br>Developed by <a href="https://www.linkedin.com/in/hocine-benkelaya/">Hocine Benkelaya</a> · Supported and funded by <a href="https://neuralnetworkholding.com">Neural Network Holding Ltd</a></sub>
 </p>
