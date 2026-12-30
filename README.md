@@ -43,7 +43,7 @@ What we believe:
 - **AI is not an API, and not only a language model.** It is a neural network: text, image, audio, video, measurement, prediction. One engine runs them all.
 - **A function, not a giant.** The real world needs one model that does one job, on the hardware already there. Small machines and large ones use the same engine, the same library and the same tools.
 - **AI belongs on your own hardware.** Local, private, under your control: a workstation, a laptop, a server in a closet.
-- **Simple to use.** `pip install neurobrix`, sign in, import a model, run it. One command line for every modality.
+- **Simple to use.** `pip install neurobrix`, import a model, run it. One command line for every modality.
 - **Light.** The engine does not drag a multi-gigabyte framework behind it. Our own tensor library replaces it.
 - **Open standards.** One container format and one execution model for every model family, documented and open.
 - **Hardware-neutral.** Linux, Windows and macOS. Your GPU is described by a profile of facts, not by special cases in the code, across NVIDIA, AMD, Intel, and Apple GPUs.
@@ -58,8 +58,8 @@ What we believe:
 | [**nbxtensor**](https://github.com/NeuroBrix/nbxtensor) | Torch-free tensor library with a standalone public API, `_nbxtensor_native` Rust micro-core, planned virtual memory (`SegmentPool`, `SlabAllocator`, `PagedKVCache`, `FrozenPlan`), and zero-sweep certified tuning across NVIDIA, AMD, Intel, and Apple GPUs. | **0.2** · `pip install nbxtensor` |
 | [**nbxgrammar**](https://github.com/NeuroBrix/nbxgrammar) | Rust grammar engine for constrained decoding (`json_schema` and forced tool calls), shipping native wheels across Linux, macOS, and Windows (x86_64 and ARM64). | **0.1** · `pip install nbxgrammar` |
 | [**NBX Code**](https://github.com/NeuroBrix/nbx-code) (command `nibux`) | The NeuroBrix coding agent, in your terminal, working with the models you run locally. | **0.1** · `pip install nbx-code` |
-| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | Official desktop application for Linux, Windows, and macOS (Tauri/Rust): a client of the engine and NBX Code, never a second inference stack. | **0.1** |
-| [**Model Hub**](https://neurobrix.org/models) | Catalogue of `.nbx` v0.2 unified containers across 65 certified models in 7 families, each under its own licence accepted at import. | 65 certified models |
+| [**NeuroBrix Studio**](https://github.com/NeuroBrix/neurobrix-studio) | Official desktop application for Linux, Windows, and macOS (Tauri/Rust): a source-available client of the engine and NBX Code (under the NeuroBrix Studio Source-Available License 1.0), never a second inference stack. | **0.1** · Source-available |
+| [**Model Hub**](https://neurobrix.org/models) | Catalogue of `.nbx` v0.2 unified containers across 65 certified models in 7 families, each under its own upstream licence. | 65 certified models |
 
 ## NBX Code
 
@@ -70,8 +70,7 @@ The NeuroBrix coding agent. You give it a task in your project, from your termin
 ```bash
 pip install neurobrix                         # the light install: Triton engine, no PyTorch
 neurobrix setup                               # configure your hardware profile and environment
-neurobrix login                               # sign in with your neurobrix.org account (no Hugging Face account required)
-neurobrix import <model> --accept-license     # from the hub at neurobrix.org/models
+neurobrix import <model>                      # direct import from neurobrix.org/models, no account required
 neurobrix run --model <model> --prompt "..."
 ```
 
@@ -137,7 +136,7 @@ The full text is the [roadmap](https://github.com/NeuroBrix/neurobrix/blob/main/
 
 ## Contribute
 
-Everything here is Apache 2.0 and open to contributions.
+Our open-source components (`NeuroBrix Engine`, `nbxtensor`, `nbxgrammar`, and `NBX Code`) are released under Apache 2.0 and open to contributions; `NeuroBrix Studio` is source-available under the NeuroBrix Studio Source-Available License 1.0.
 
 - **Certify your GPU and share it.** Run `neurobrix autotune certify` on your card and open a pull request with the `certificate` template. Every class you certify is served to everyone who has that card. See the [engine README](https://github.com/NeuroBrix/neurobrix#certify-your-gpu-and-share-it).
 - **Report what breaks** on your hardware, and **request a model** through the [engine's issues](https://github.com/NeuroBrix/neurobrix/issues/new/choose).
@@ -157,5 +156,5 @@ If you use NeuroBrix in research or software, please cite the corresponding repo
 ---
 
 <p align="center">
-  <sub>© 2025–2026 Hocine Benkelaya. NeuroBrix AI ecosystem released under the Apache License 2.0.<br>Developed by <a href="https://www.linkedin.com/in/hocine-benkelaya/">Hocine Benkelaya</a> · Supported and funded by <a href="https://neuralnetworkholding.com">Neural Network Holding Ltd</a></sub>
+  <sub>© 2025–2026 Hocine Benkelaya. NeuroBrix open-source components released under the Apache License 2.0; NeuroBrix Studio under the NeuroBrix Studio Source-Available License 1.0.<br>Developed by <a href="https://www.linkedin.com/in/hocine-benkelaya/">Hocine Benkelaya</a> · Supported and funded by <a href="https://neuralnetworkholding.com">Neural Network Holding Ltd</a></sub>
 </p>
